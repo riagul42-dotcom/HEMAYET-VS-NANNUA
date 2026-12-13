@@ -1,0 +1,25 @@
+# Unreal Engine
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# JetBrains
+.idea/
+
+# Packed assets
+*.pak
+*.utoc
+*.ucas
+
+# Git LFS will track large assets (see .gitattributes)
+
+# OS
+.DS_Store
+Thumbs.db
