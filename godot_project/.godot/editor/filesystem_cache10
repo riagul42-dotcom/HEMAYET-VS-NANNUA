@@ -1,0 +1,10 @@
+031fd14c4f62f09d974deed29042f09b
+::res://::1797160050
+::res://assets/::1797159758
+::res://assets/fonts/::1797160059
+NotoSansBengali.ttf::FontFile::659196054769140210::1797159759::1797160059::1::::<><><>0<>0<>235e0346eac40cfeb1360698fe1d5527<>res://.godot/imported/NotoSansBengali.ttf-f940daade26043c2f66faadb56e37cc2.fontdata::
+::res://scenes/::1797160032
+main.tscn::PackedScene::-1::1797160032::0::1::::<><><>0<>0<><>::res://scripts/main.gd
+::res://scripts/::1797160100
+fighter.gd::GDScript::6493139191081078060::1797160100::0::1::::Fighter<>CharacterBody3D<><>0<>0<><>::
+main.gd::GDScript::8057469044658034153::1797160100::0::1::::<>Node3D<><>0<>0<><>::
