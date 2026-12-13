@@ -23,3 +23,6 @@ Build/
 # OS
 .DS_Store
 Thumbs.db
+
+# Godot
+godot_project/.godot/
