@@ -132,6 +132,12 @@ def build():
     spawn_player_start("P1_Start", (-10, 0, 5), 0)
     spawn_player_start("P2_Start", (10, 0, 5), 180)
 
+    # ---------- Battle camera (frames both fighters, auto-zoom) ----------
+    cam_cls = getattr(unreal, "HVNBattleCamera", None) or unreal.load_class(None, "/Script/HemayetVsNannua.HVNBattleCamera")
+    if cam_cls:
+        cam = editor_actors.spawn_actor_from_class(cam_cls, unreal.Vector(0, 30, 10))
+        cam.set_actor_label("BattleCamera")
+
     # ---------- Save ----------
     unreal.EditorLoadingAndSavingUtils.save_current_level()
     unreal.log("L_FightArena built: village paddy arena with pond, bridge, houses, bamboo, trees, haystacks.")
