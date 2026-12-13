@@ -23,6 +23,26 @@ void AHVNGameMode::PostLogin(APlayerController* NewPlayer)
 	// Local multiplayer: each player gets a controller; second player via "create local player"
 }
 
+void AHVNGameMode::RestartPlayer(AController* NewPlayer)
+{
+	Super::RestartPlayer(NewPlayer);
+
+	// Assign identity based on join order: first player = Hemayet, second = Nannua
+	if (AHVNFighterCharacter* F = Cast<AHVNFighterCharacter>(NewPlayer->GetPawn()))
+	{
+		int32 PlayerIdx = 0;
+		APlayerController* PC = Cast<APlayerController>(NewPlayer);
+		for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
+		{
+			if (It->Get() == PC) break;
+			PlayerIdx++;
+		}
+		F->bIsPlayerOne = (PlayerIdx == 0);
+		F->FighterName = F->bIsPlayerOne ? TEXT("Hemayet") : TEXT("Nannua");
+		F->OnFighterDown.AddDynamic(this, &AHVNGameMode::EndRoundFromFighter);
+	}
+}
+
 void AHVNGameMode::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
